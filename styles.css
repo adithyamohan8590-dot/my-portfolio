@@ -1,0 +1,349 @@
+/* --- Color Palette --- */
+:root {
+    --color-primary: #1f2c3d; /* Deep Navy Blue */
+    --color-accent: #00bcd4; /* Bright Teal */
+    --color-text: #333333;
+    --color-background: #f4f7f6;
+    --color-light: #ffffff;
+    --color-secondary: #e6f7fa; /* Light teal/cyan for backgrounds */
+}
+
+/* --- Universal Reset and Typography --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Poppins', sans-serif; 
+    line-height: 1.6;
+    background-color: var(--color-background); 
+    color: var(--color-text); 
+}
+
+/* --- Header & Navigation Styling --- */
+header {
+    background: var(--color-primary); 
+    color: var(--color-light);
+    padding: 30px 0 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    font-size: 3em;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.tagline {
+    font-size: 1.1em;
+    font-weight: 300;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+nav ul {
+    list-style: none; 
+    display: flex; 
+    justify-content: center; 
+    padding: 10px 0;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    color: var(--color-light);
+    text-decoration: none; 
+    font-weight: 600;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+/* Underline animation effect for navigation */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: var(--color-accent);
+    left: 50%;
+    bottom: -5px;
+    transition: all 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+    color: var(--color-accent);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* --- Main Sections Styling --- */
+section {
+    padding: 70px 20px; 
+    margin: 35px auto; 
+    max-width: 1100px; 
+    background-color: var(--color-light);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+section h2 {
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    font-weight: 600;
+    border-bottom: 4px solid var(--color-accent); 
+    display: inline-block; 
+    padding-bottom: 10px;
+    width: auto;
+}
+
+/* --- About Section & Profile Picture --- */
+#about img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%; /* Changed from 25% to 50% for modern circular image */
+    object-fit: cover;
+    margin: 0 auto 30px; 
+    border: 6px solid var(--color-accent);
+    transition: transform 0.5s;
+}
+
+#about img:hover {
+    transform: scale(1.05);
+}
+
+.summary-text {
+    max-width: 800px;
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #555;
+    text-align: justify;
+}
+
+/* --- Skills Section Layout (CSS Grid) --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+    gap: 15px;
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.skill-item {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    padding: 15px 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1em;
+    border: 2px solid var(--color-secondary);
+    transition: background-color 0.3s, transform 0.2s, border-color 0.3s;
+}
+
+.skill-item:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+}
+
+/* --- Projects Section Layout (CSS Grid) --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.project-card {
+    background-color: var(--color-light);
+    border: 1px solid #e0e0e0;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: left;
+    transition: box-shadow 0.3s, transform 0.3s;
+    height: 100%; 
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+}
+
+.project-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 5px;
+    font-size: 1.4em;
+}
+
+.project-timeline {
+    display: block;
+    color: var(--color-accent);
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.project-tags {
+    margin-top: auto; 
+    padding-top: 15px;
+}
+
+.project-tags span {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-bottom: 5px;
+}
+
+.project-link {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-right: 15px;
+    margin-top: 20px;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.project-link:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+/* --- Experience Section Layout --- */
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.experience-card {
+    background-color: var(--color-secondary);
+    padding: 20px;
+    border-left: 5px solid var(--color-accent);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.experience-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.experience-card h3 {
+    color: var(--color-primary);
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+.experience-role {
+    display: block;
+    color: #555;
+    font-style: italic;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+
+/* --- Contact Section --- */
+#contact p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.contact-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.contact-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.email-btn {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.linkedin-btn {
+    background-color: #0077B5; 
+    color: var(--color-light);
+}
+
+.github-btn {
+    background-color: #333333; 
+    color: var(--color-light);
+}
+
+/* --- Footer Styling --- */
+footer {
+    background: var(--color-primary);
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 50px;
+    font-size: 0.9em;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+    nav ul li {
+        margin: 5px 0;
+    }
+    section {
+        padding: 40px 15px;
+        margin: 20px auto;
+    }
+    .skills-grid, .projects-grid, .experience-grid {
+        grid-template-columns: 1fr; 
+    }
+}
